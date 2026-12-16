@@ -47,6 +47,6 @@ def search_tasks(tasks, keyword):
 
 
 def stats(tasks):
-    """TODO (issue #4) : retourne un dictionnaire
-    {"total": ..., "done": ..., "pending": ...}."""
+    done = sum(1 for t in tasks if t["done"])
+    return {"total": len(tasks), "done": done, "pending": len(tasks) - done }
     raise NotImplementedError
